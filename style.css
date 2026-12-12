@@ -358,6 +358,7 @@ input, textarea { caret-color: var(--text); }
 .review__who span { color: var(--faint); font-size: .85rem; }
 .review__stars { margin-left: auto; color: var(--gold); letter-spacing: 2px; }
 .review blockquote { color: var(--text-2); font-size: 1.02rem; line-height: 1.6; }
+@media (max-width: 560px) { .review__head { flex-wrap: wrap; } .review__stars { margin-left: 0; width: 100%; } }
 
 /* ========== Paiement de l'acompte ========== */
 .pay { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; margin-top: 1rem; padding: 1.2rem 1.6rem; background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); }
