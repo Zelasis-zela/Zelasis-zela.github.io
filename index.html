@@ -46,7 +46,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%82%BC%E3%83%A9%E3%82%B7%E3%82%B9&display=swap" rel="stylesheet" />
   <link rel="icon" href="avatar.webp" type="image/webp" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <canvas class="embers" id="embers" aria-hidden="true"></canvas>
@@ -371,9 +371,12 @@
           <div class="pay">
             <div>
               <h3>Devis validé ?</h3>
-              <p>Paie ton acompte de 50 % en ligne avec PayPal, et je lance le développement.</p>
+              <p>Paie ton acompte de 50 % en ligne avec PayPal ou Revolut, et je lance le développement.</p>
             </div>
-            <a href="#" class="btn btn--primary" data-paypal target="_blank" rel="noopener">Payer l'acompte avec PayPal</a>
+            <div class="pay__btns">
+              <a href="#" class="btn btn--primary" data-paypal target="_blank" rel="noopener">Payer avec PayPal</a>
+              <a href="#" class="btn btn--ghost" data-revolut target="_blank" rel="noopener">Payer avec Revolut</a>
+            </div>
           </div>
 
           <div class="hosting">
@@ -415,7 +418,7 @@
           </ol>
           <div class="guarantees">
             <div class="g"><h4>Satisfait ou corrigé</h4><p>Je corrige jusqu'à ce que le bot fasse ce qui était prévu au devis.</p></div>
-            <div class="g"><h4>Paiement sécurisé</h4><p>PayPal ou virement. Acompte au lancement, solde à la livraison.</p></div>
+            <div class="g"><h4>Paiement sécurisé</h4><p>PayPal, Revolut ou virement. Acompte au lancement, solde à la livraison.</p></div>
             <div class="g"><h4>Testé avant livraison</h4><p>Chaque bot est vérifié sur un serveur de démo.</p></div>
             <div class="g"><h4>Devis gratuit</h4><p>Sans engagement, réponse sous 24 h.</p></div>
           </div>
@@ -432,7 +435,7 @@
         </header>
         <div class="faq">
           <details><summary>Est-ce que je reçois le code source ?</summary><p>Oui pour les packs Sur mesure et Premium. Le Starter est vendu en licence d'utilisation.</p></details>
-          <details><summary>Quels moyens de paiement acceptes-tu ?</summary><p>Virement bancaire ou PayPal. Acompte de 50 % au lancement, solde à la livraison.</p></details>
+          <details><summary>Quels moyens de paiement acceptes-tu ?</summary><p>PayPal, Revolut ou virement bancaire. Acompte de 50 % au lancement, solde à la livraison.</p></details>
           <details><summary>Et si je veux des modifications plus tard ?</summary><p>Les petites corrections sont incluses pendant la période de support. Les nouvelles fonctionnalités sont chiffrées à part.</p></details>
           <details><summary>Dois-je héberger le bot moi-même ?</summary><p>Comme tu préfères : je fournis un guide d'installation, ou je m'en occupe avec l'option hébergement.</p></details>
           <details><summary>Combien de temps prend la création ?</summary><p>Entre 3 et 10 jours selon la complexité. Le délai exact est indiqué dans le devis.</p></details>
@@ -452,7 +455,7 @@
               <li><span>Discord</span><a href="#" data-discord target="_blank" rel="noopener">Rejoindre le serveur</a></li>
               <li><span>Pseudo</span><b data-discord-user></b></li>
               <li><span>Email</span><a href="#" data-email></a></li>
-              <li><span>Paiement</span><span class="contact__val"><a href="#" data-paypal target="_blank" rel="noopener">PayPal</a> · <b>Virement</b></span></li>
+              <li><span>Paiement</span><span class="contact__val"><a href="#" data-paypal target="_blank" rel="noopener">PayPal</a> · <a href="#" data-revolut target="_blank" rel="noopener">Revolut</a> · <b>Virement</b></span></li>
             </ul>
           </div>
           <form class="form" id="quoteForm" novalidate>
@@ -504,6 +507,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

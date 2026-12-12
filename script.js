@@ -7,6 +7,7 @@ const CONFIG = {
   discordInvite: "https://discord.gg/VWMYkzDHWJ",
   discordUser: "_zelasis__",
   paypal: "https://paypal.me/zelasist",    // lien pour payer l'acompte
+  revolut: "https://revolut.me/e_chabenat",
   hostingPrice: 10,                        // € / mois
   // Adresse de ton relais Cloudflare (sans / à la fin), ex : "https://zelasis-devis.ton-pseudo.workers.dev"
   // Laisse vide pour que le formulaire ouvre simplement la messagerie (mailto).
@@ -29,6 +30,7 @@ document.querySelectorAll("[data-discord]").forEach(el => el.href = CONFIG.disco
 document.querySelectorAll("[data-discord-user]").forEach(el => el.textContent = CONFIG.discordUser);
 document.querySelectorAll("[data-email]").forEach(el => { el.href = "mailto:" + CONFIG.email; el.textContent = CONFIG.email; });
 document.querySelectorAll("[data-paypal]").forEach(el => el.href = CONFIG.paypal);
+document.querySelectorAll("[data-revolut]").forEach(el => el.href = CONFIG.revolut);
 document.querySelectorAll("[data-hosting-price]").forEach(el => el.textContent = CONFIG.hostingPrice);
 document.getElementById("year").textContent = new Date().getFullYear();
 document.title = `${CONFIG.brand} — Création de bots Discord sur mesure dès 15 €`;

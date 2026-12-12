@@ -243,6 +243,7 @@ h3, h4 { font-weight: 700; line-height: 1.25; }
 .pay { border: 1px dashed var(--amber); }
 .pay h3, .hosting h3 { font-size: 1.1rem; margin-bottom: .15rem; }
 .pay p, .hosting p { color: var(--muted); font-size: .95rem; }
+.pay__btns { display: flex; gap: .6rem; flex-wrap: wrap; flex: none; }
 .hosting__price { font: 400 2.4rem / 1 var(--display); white-space: nowrap; }
 .hosting__price small { font: 500 .85rem var(--font); color: var(--faint); }
 
@@ -343,6 +344,7 @@ h3, h4 { font-weight: 700; line-height: 1.25; }
   .section__head p { grid-column: 1; }
   .skills, .previews, .steps, .guarantees, .form__row { grid-template-columns: 1fr; }
   .pay, .hosting { flex-direction: column; align-items: stretch; text-align: center; }
+  .pay__btns { flex-direction: column; }
   .review__head { flex-wrap: wrap; }
   .review__stars { margin-left: 0; width: 100%; }
   .nav__cta .btn--primary { display: none; }
