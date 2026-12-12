@@ -29,7 +29,7 @@ document.querySelectorAll("[data-discord-user]").forEach(el => el.textContent = 
 document.querySelectorAll("[data-email]").forEach(el => { el.href = "mailto:" + CONFIG.email; el.textContent = CONFIG.email; });
 document.querySelectorAll("[data-hosting-price]").forEach(el => el.textContent = CONFIG.hostingPrice);
 document.getElementById("year").textContent = new Date().getFullYear();
-document.title = `${CONFIG.brand} — Bots Discord personnalisés`;
+document.title = `${CONFIG.brand} — Création de bots Discord sur mesure dès 15 €`;
 
 /* ========== Nav : fond au scroll + menu mobile ========== */
 const nav = document.getElementById("nav");
@@ -200,6 +200,7 @@ form.addEventListener("submit", async e => {
     else if (payload.discord) setMsg("ok", `✅ Demande reçue ! Mais je n'ai pas trouvé « ${payload.discord} » sur le serveur : rejoins-le pour recevoir ma réponse en MP${payload.email ? ", sinon je te réponds par email" : ""}.`);
     else setMsg("ok", "✅ Demande reçue ! Je te réponds par email sous 24 h.");
     form.reset();
+    document.getElementById("simReset").click(); // vide aussi le simulateur
   } catch (err) {
     setMsg("err", `❌ ${err.message === "Failed to fetch" ? "Le bot est injoignable pour le moment." : err.message} Tu peux aussi m'écrire à ${CONFIG.email}.`);
   } finally {
