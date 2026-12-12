@@ -70,7 +70,7 @@ function playChat() {
     }, 900);
   }, 700);
 }
-playChat();
+if (chatBody) playChat();
 
 /* ========== Simulateur de prix ========== */
 const simGroups = document.getElementById("simGroups");
@@ -211,3 +211,53 @@ form.addEventListener("submit", async e => {
 });
 form.addEventListener("input", e => e.target.classList.remove("invalid"));
 
+/* ========== Apparition des blocs au scroll ========== */
+const revealEls = document.querySelectorAll(".section__head, .project, .skill, .preview, .about__card, .about__text, .tier, .pack, .steps li, .g, .faq details, .quote > *");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+  revealEls.forEach(el => { el.classList.add("reveal"); io.observe(el); });
+}
+
+/* ========== Braises en fond (comme sur l'avatar) ========== */
+(() => {
+  const cv = document.getElementById("embers");
+  if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = cv.getContext("2d");
+  const colors = ["255,59,29", "254,176,0", "255,120,40"];
+  let w, h, parts = [];
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, w * h / 22000));
+    parts = Array.from({ length: n }, () => spawn(true));
+  };
+  const spawn = (anywhere) => ({
+    x: Math.random() * w,
+    y: anywhere ? Math.random() * h : h + 10,
+    r: Math.random() * 1.8 + .4,
+    vy: Math.random() * .35 + .12,
+    vx: (Math.random() - .5) * .2,
+    a: Math.random() * .6 + .2,
+    c: colors[Math.floor(Math.random() * colors.length)],
+    t: Math.random() * 6.28,
+  });
+  const draw = () => {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of parts) {
+      p.y -= p.vy; p.t += .02; p.x += p.vx + Math.sin(p.t) * .15;
+      if (p.y < -10) Object.assign(p, spawn(false));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, 6.28);
+      ctx.fillStyle = `rgba(${p.c},${p.a * (.6 + .4 * Math.sin(p.t * 2))})`;
+      ctx.shadowBlur = 8; ctx.shadowColor = `rgba(${p.c},.8)`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  };
+  addEventListener("resize", resize);
+  resize(); draw();
+})();
