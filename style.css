@@ -109,6 +109,11 @@ h3, h4 { font-weight: 700; line-height: 1.25; }
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
+/* ========== 06 Partenaires ========== */
+.partners { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.2rem; }
+.partner { color: inherit; text-decoration: none; }
+.partner__url { font: 500 .8rem var(--mono); color: var(--accent); }
+
 /* ========== 01 Projets ========== */
 .work { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 1.2rem; }
 .project { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; display: flex; flex-direction: column; gap: .9rem; transition: border-color .25s, transform .25s; }
