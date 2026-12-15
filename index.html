@@ -46,7 +46,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%82%BC%E3%83%A9%E3%82%B7%E3%82%B9&display=swap" rel="stylesheet" />
   <link rel="icon" href="avatar.webp" type="image/webp" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <canvas class="embers" id="embers" aria-hidden="true"></canvas>
@@ -64,6 +64,7 @@
         <a href="#moi"><i>03</i>Qui suis-je</a>
         <a href="#tarifs"><i>04</i>Tarifs</a>
         <a href="#faq"><i>05</i>FAQ</a>
+        <a href="#partenaires"><i>06</i>Partenaires</a>
       </nav>
       <div class="nav__cta">
         <a href="#" class="btn btn--ghost btn--sm" data-discord target="_blank" rel="noopener">Discord</a>
@@ -101,6 +102,12 @@
           <li><strong>3 – 10 j</strong><span>livraison moyenne</span></li>
           <li><strong>24 h</strong><span>pour te répondre</span></li>
         </ul>
+        <a class="partner-strip" href="https://cloudfive.fr" target="_blank" rel="noopener">
+          <span class="partner-strip__label">Partenaire officiel</span>
+          <img src="https://cloudfive.fr/v6/assets/img/logo-2x.webp" alt="CloudFive" height="34" onerror="this.replaceWith(Object.assign(document.createElement('strong'),{className:'partner__name',textContent:'CloudFive'}))" />
+          <span class="partner-strip__text">Hébergeur français · VPS, serveurs de jeux, anti-DDoS</span>
+          <span class="partner-strip__go">cloudfive.fr ↗</span>
+        </a>
       </div>
     </section>
 
@@ -451,13 +458,17 @@
           <h2>Partenaires</h2>
           <p>Les services avec qui je travaille et que je recommande.</p>
         </header>
-        <div class="partners">
-          <a class="project partner" href="https://cloudfive.fr" target="_blank" rel="noopener">
-            <div class="project__top"><span class="mono">Hébergement</span><span class="partner__url">cloudfive.fr ↗</span></div>
-            <h3>CloudFive</h3>
-            <p>Hébergeur français indépendant : VPS, serveurs dédiés, serveurs de jeux et hébergement web, avec protection anti-DDoS maison. Idéal pour faire tourner ton bot 24 h/24.</p>
-          </a>
-        </div>
+        <a class="partner" href="https://cloudfive.fr" target="_blank" rel="noopener">
+          <div class="partner__logo">
+            <img src="https://cloudfive.fr/v6/assets/img/logo-2x.webp" alt="CloudFive" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('strong'),{className:'partner__name',textContent:'CloudFive'}))" />
+          </div>
+          <div class="partner__body">
+            <span class="partner__tag">★ Partenaire officiel · Hébergement</span>
+            <p class="partner__lead">Hébergeur français indépendant, avec son propre réseau et une protection anti-DDoS maison. C'est là que je recommande de faire tourner ton bot 24 h/24.</p>
+            <ul class="tags"><li>VPS</li><li>Serveurs dédiés</li><li>Serveurs de jeux</li><li>Hébergement web</li><li>Anti-DDoS</li><li>🇫🇷 Hébergé en France</li></ul>
+          </div>
+          <span class="btn btn--primary partner__cta">Découvrir CloudFive ↗</span>
+        </a>
       </div>
     </section>
 
