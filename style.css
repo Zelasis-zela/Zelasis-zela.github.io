@@ -133,10 +133,14 @@ h3, h4 { font-weight: 700; line-height: 1.25; }
 .partner-strip__go { margin-left: auto; font: 600 .85rem var(--mono); color: var(--text); }
 
 /* ========== 01 Projets ========== */
-.work { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 1.2rem; }
+.work { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.2rem; }
+.project--cta { justify-content: center; border-style: dashed; color: var(--text); text-decoration: none !important; }
+.project--cta h3 { color: var(--text); }
+.project--cta .btn { align-self: flex-start; margin-top: .4rem; }
+.project--cta:hover { border-style: solid; }
 .project { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; display: flex; flex-direction: column; gap: .9rem; transition: border-color .25s, transform .25s; }
 .project:hover { border-color: var(--accent); transform: translateY(-3px); }
-.project--big { grid-row: span 2; background: linear-gradient(160deg, #2a110b 0%, var(--card) 55%); }
+.project--big { background: linear-gradient(160deg, #2a110b 0%, var(--card) 55%); }
 .project__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .project h3 { font: 400 clamp(2.2rem, 4vw, 3.4rem) / 1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
 .project--big h3 { color: var(--accent); font-size: clamp(2.8rem, 5.5vw, 4.6rem); }
