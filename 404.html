@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page introuvable — Zelasis</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#120706" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%82%BC%E3%83%A9%E3%82%B7%E3%82%B9&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/avatar.webp" type="image/webp" />
+  <link rel="stylesheet" href="/style.css?v=8" />
+</head>
+<body data-page="404">
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="/" class="logo">
+        <img class="logo__mark" src="/avatar.webp" alt="" width="34" height="34" />
+        <span class="logo__text" data-brand>Zelasis</span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="/projets.html"><i>01</i>Projets</a>
+        <a href="/competences.html"><i>02</i>Compétences</a>
+        <a href="/qui-suis-je.html"><i>03</i>Qui suis-je</a>
+        <a href="/tarifs.html"><i>04</i>Tarifs</a>
+        <a href="/faq.html"><i>05</i>FAQ</a>
+        <a href="/partenaires.html"><i>06</i>Partenaires</a>
+      </nav>
+      <div class="nav__cta">
+        <a href="#" class="btn btn--ghost btn--sm" data-discord target="_blank" rel="noopener">Discord</a>
+        <a href="/index.html#devis" class="btn btn--primary btn--sm">Commander</a>
+        <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section page-first">
+      <div class="container">
+        <header class="section__head">
+          <span class="num">404</span>
+          <h1 class="h2">Page introuvable</h1>
+          <p>Cette page n'existe pas ou a été déplacée. Pas de panique, tout le reste est là.</p>
+        </header>
+        <div class="next-step__actions">
+          <a href="/" class="btn btn--primary">Retour à l'accueil</a>
+          <a href="/projets.html" class="btn btn--ghost">Voir mes projets</a>
+          <a href="/tarifs.html" class="btn btn--ghost">Voir les tarifs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__big" aria-hidden="true" data-brand>Zelasis</div>
+      <div class="footer__inner">
+        <a href="/" class="logo"><img class="logo__mark" src="/avatar.webp" alt="" width="34" height="34" /><span class="logo__text" data-brand>Zelasis</span></a>
+        <p>© <span id="year"></span> <span data-brand>Zelasis</span> · Projet indépendant, non affilié à Discord Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=5"></script>
+</body>
+</html>
