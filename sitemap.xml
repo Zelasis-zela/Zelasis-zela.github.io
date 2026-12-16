@@ -35,4 +35,19 @@
     <lastmod>2026-12-16</lastmod>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://zelasis-zela.github.io/mentions-legales.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://zelasis-zela.github.io/confidentialite.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://zelasis-zela.github.io/cgv.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.2</priority>
+  </url>
 </urlset>

@@ -12,9 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%82%BC%E3%83%A9%E3%82%B7%E3%82%B9&display=swap" rel="stylesheet" />
   <link rel="icon" href="/avatar.webp" type="image/webp" />
-  <link rel="stylesheet" href="/style.css?v=10" />
+  <link rel="stylesheet" href="/style.css?v=11" />
 </head>
-<body data-page="404">
+<body id="top" data-page="404">
   <canvas class="embers" id="embers" aria-hidden="true"></canvas>
 
   <!-- ============ NAV ============ -->
@@ -61,9 +61,19 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__big" aria-hidden="true" data-brand>Zelasis</div>
-      <div class="footer__inner">
-        <a href="/" class="logo"><img class="logo__mark" src="/avatar.webp" alt="" width="34" height="34" /><span class="logo__text" data-brand>Zelasis</span></a>
-        <p>© <span id="year"></span> <span data-brand>Zelasis</span> · Projet indépendant, non affilié à Discord Inc.</p>
+      <div class="footer__top">
+        <a href="/" class="logo"><img class="logo__mark" src="/avatar.webp" alt="" width="34" height="34" /><span class="logo__text"><span data-brand>Zelasis</span> <i>/ dev</i></span></a>
+        <p class="footer__tagline">Du code fait main, pour ta communauté.</p>
+        <a href="#top" class="footer__top-link">Retour en haut ↑</a>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year"></span> <span data-brand>Zelasis</span> · Non affilié à Discord Inc.</p>
+        <nav class="footer__legal" aria-label="Informations légales">
+          <a href="/mentions-legales.html">Mentions légales</a>
+          <a href="/confidentialite.html">Confidentialité</a>
+          <a href="/cgv.html">CGU / CGV</a>
+        </nav>
+        <p>Fait par <span data-brand>Zelasis</span></p>
       </div>
     </div>
   </footer>

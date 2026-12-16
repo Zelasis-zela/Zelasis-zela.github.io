@@ -331,7 +331,30 @@ h3, h4 { font-weight: 700; line-height: 1.25; }
 /* ========== Footer ========== */
 .footer { padding: 4rem 0 2rem; border-top: 1px solid var(--line); overflow: hidden; }
 .footer__big { font: 400 clamp(4rem, 19vw, 16rem) / .8 var(--display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px var(--line); letter-spacing: -.005em; user-select: none; }
-.footer__inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+.footer__top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-top: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); }
+.footer__top .logo__text i { font: normal 500 .8rem var(--mono); color: var(--accent); letter-spacing: .1em; text-transform: uppercase; }
+.footer__tagline { font-family: var(--mono); font-size: .8rem !important; color: var(--muted) !important; text-align: center; }
+.footer__top-link { justify-self: end; font: 500 .8rem var(--mono); color: var(--text-2); }
+.footer__top-link:hover { color: var(--amber); text-decoration: none; }
+.footer__bottom { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding-top: 1.2rem; }
+.footer__bottom > p:last-child { text-align: right; }
+.footer__legal { display: flex; gap: 1.4rem; flex-wrap: wrap; justify-content: center; }
+.footer__legal a { color: var(--text-2); font-size: .85rem; }
+.footer__legal a:hover { color: var(--amber); text-decoration: none; }
+@media (max-width: 760px) {
+  .footer__top, .footer__bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .footer__top-link { justify-self: center; }
+  .footer__bottom > p:last-child { text-align: center; }
+}
+
+/* ========== Pages légales ========== */
+.legal { color: var(--text-2); }
+.legal h2 { font: 700 1.25rem var(--font); text-transform: none; letter-spacing: 0; color: var(--text); margin: 2.2rem 0 .7rem; }
+.legal p, .legal li { margin-bottom: .6rem; }
+.legal ul { padding-left: 1.2rem; margin-bottom: .8rem; }
+.legal li::marker { color: var(--accent); }
+.legal strong, .legal b { color: var(--text); }
+.legal__date { font: 500 .78rem var(--mono); color: var(--faint); }
 .footer p { color: var(--faint); font-size: .85rem; }
 
 /* Ancien chat animé (non utilisé dans cette version) */
