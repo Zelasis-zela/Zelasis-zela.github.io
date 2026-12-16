@@ -432,3 +432,13 @@ h3, h4 { font-weight: 700; line-height: 1.25; }
   .explore, .beyond, .pager { grid-template-columns: 1fr; }
   .pager__link--next { text-align: left; }
 }
+
+/* ========== Types de bot (page Tarifs) ========== */
+.block--first { margin-top: 0; }
+.bottypes { grid-template-columns: repeat(3, 1fr); }
+.bottype { display: flex; flex-direction: column; gap: .35rem; }
+.bottype h3 { margin-bottom: 0; }
+.bottype .bottype__lead { color: var(--text-2); font-weight: 600; }
+.bottype__pack { margin-top: auto; padding-top: .6rem; font: 700 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+@media (max-width: 1024px) { .bottypes { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .bottypes { grid-template-columns: 1fr; } }

@@ -32,14 +32,14 @@
     "image": "https://zelasis-zela.github.io/avatar.webp",
     "description": "Création de bots Discord sur mesure, de sites web et d'applications.",
     "areaServed": "FR",
-    "priceRange": "5 € - 350 €",
+    "priceRange": "10 € - 6 000 €",
     "makesOffer": [
-      { "@type": "Offer", "name": "Starter", "price": "15", "priceCurrency": "EUR" },
-      { "@type": "Offer", "name": "Sur mesure", "price": "60", "priceCurrency": "EUR" },
-      { "@type": "Offer", "name": "Premium", "price": "350", "priceCurrency": "EUR" },
-      { "@type": "Offer", "name": "Site vitrine", "price": "40", "priceCurrency": "EUR" },
-      { "@type": "Offer", "name": "Site complet", "price": "120", "priceCurrency": "EUR" },
-      { "@type": "Offer", "name": "Application", "price": "300", "priceCurrency": "EUR" }
+      { "@type": "Offer", "name": "Bot Essentiel", "price": "49", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Bot Sur mesure", "price": "149", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Bot Premium", "price": "449", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Site vitrine", "price": "150", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Site complet", "price": "450", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Application", "price": "900", "priceCurrency": "EUR" }
     ]
   }
   </script>
@@ -49,7 +49,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%82%BC%E3%83%A9%E3%82%B7%E3%82%B9&display=swap" rel="stylesheet" />
   <link rel="icon" href="avatar.webp" type="image/webp" />
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body data-page="home">
   <canvas class="embers" id="embers" aria-hidden="true"></canvas>
@@ -90,7 +90,7 @@
         </div>
         <h1 class="hero__title"><span data-brand>Zelasis</span></h1>
         <div class="hero__grid">
-          <p class="hero__lead">Je code à la main des <strong>bots Discord sur mesure</strong> pour les serveurs gaming et esport : modération, tickets, économie, niveaux, dashboards web, et aussi des <strong>sites web et applications</strong>. Modules dès <strong>5 €</strong>, bots complets dès <strong>15 €</strong>.</p>
+          <p class="hero__lead">Je code à la main des <strong>bots Discord sur mesure</strong> pour les serveurs gaming et esport : bots de modération, de gestion, de tickets, d'économie, d'esport, et aussi des <strong>sites web et applications</strong>. Bots dès <strong>49 €</strong>, sites dès <strong>150 €</strong>, applications dès <strong>900 €</strong>.</p>
           <div class="hero__side">
             <p class="status"><span class="dot"></span>Commandes ouvertes · réponse sous 24 h</p>
             <div class="hero__actions">
@@ -143,7 +143,7 @@
           <a class="explore__card" href="tarifs.html">
             <span class="num">04</span>
             <h3>Tarifs</h3>
-            <p>Bots dès 15 €, sites dès 40 €, applications dès 300 €, et un simulateur pour calculer ton prix.</p>
+            <p>Bots en 3 formules dès 49 €, modules en option, sites dès 150 €, applications dès 900 €, et un simulateur pour calculer ton prix.</p>
             <span class="explore__go">Voir la page →</span>
           </a>
           <a class="explore__card" href="faq.html">
@@ -185,23 +185,36 @@
             <label>Ton email<input type="email" name="email" placeholder="si tu n'as pas Discord" /></label>
             <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="form__row">
+              <label>Type de projet
+                <select name="bottype">
+                  <option value="">Pas encore décidé</option>
+                  <option>Bot de modération</option>
+                  <option>Bot de gestion / management</option>
+                  <option>Bot de tickets & support</option>
+                  <option>Bot d'économie & niveaux</option>
+                  <option>Bot esport & tournois</option>
+                  <option>Bot communauté & créateurs</option>
+                  <option>Plusieurs types combinés</option>
+                  <option>Site web / application</option>
+                </select>
+              </label>
               <label>Formule
                 <select name="pack">
                   <option value="">Pas encore décidé</option>
-                  <option>Starter</option>
-                  <option>Sur mesure</option>
-                  <option>Premium</option>
+                  <option>Bot Essentiel</option>
+                  <option>Bot Sur mesure</option>
+                  <option>Bot Premium</option>
+                  <option>Modules pour un bot existant</option>
                   <option>Site web / application</option>
                 </select>
               </label>
               <label>Budget
                 <select name="budget">
                   <option value="">Choisir…</option>
-                  <option>Moins de 15 €</option>
-                  <option>15 – 60 €</option>
-                  <option>60 – 150 €</option>
-                  <option>150 – 350 €</option>
-                  <option>350 – 1 000 €</option>
+                  <option>Moins de 50 €</option>
+                  <option>50 – 150 €</option>
+                  <option>150 – 450 €</option>
+                  <option>450 – 1 000 €</option>
                   <option>1 000 – 3 000 €</option>
                   <option>Plus de 3 000 €</option>
                 </select>
@@ -227,6 +240,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

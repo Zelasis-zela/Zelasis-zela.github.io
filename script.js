@@ -14,12 +14,22 @@ const CONFIG = {
   apiUrl: "https://zelasis-devis.ethan-chabenat.workers.dev",
   // NE METS JAMAIS l'URL d'un webhook Discord ici : le site est public et des robots la récupèrent.
   webhookUrl: "",
+  // Formules de bot (prix de départ)
+  packs: [
+    { name: "Essentiel", price: 49, note: "jusqu'à 4 modules" },
+    { name: "Sur mesure", price: 149, note: "jusqu'à 10 modules" },
+    { name: "Premium", price: 449, note: "modules illimités + dashboard" },
+    { name: "J'ai déjà un bot", price: 0, note: "modules en option seulement" },
+  ],
+  // Types de bot proposés dans le simulateur (le prix ne change pas)
+  botTypes: ["Modération", "Gestion / management", "Tickets & support", "Économie & niveaux", "Esport & tournois", "Communauté & créateurs"],
+  // Modules en option, à ajouter à une formule ou à un bot existant
   modules: [
-    { level: "Simple", price: 5,
+    { level: "Simple", price: 10,
       items: ["Embeds personnalisés", "Sondages", "Suggestions", "Infos serveur", "Commandes utilitaires"] },
-    { level: "Intermédiaire", price: 15,
+    { level: "Intermédiaire", price: 20,
       items: ["Tickets", "Modération", "Logs", "Bienvenue", "Auto-rôles", "Vérification"] },
-    { level: "Avancé", price: 50,
+    { level: "Avancé", price: 40,
       items: ["Économie & boutique", "Niveaux / XP", "Giveaways", "Musique", "Mini-jeux", "Intégration API"] },
   ],
 };
@@ -74,45 +84,81 @@ function playChat() {
 if (chatBody) playChat();
 
 /* ========== Simulateur de prix (page Tarifs) ========== */
+// Une formule (au choix), un ou plusieurs types de bot, et des modules en option.
 const simGroups = document.getElementById("simGroups");
-const selected = new Map(); // nom -> prix
+const selected = new Map();       // module -> prix
+const types = new Set();          // types de bot choisis
+let pack = null;                  // { name, price }
+const simText = () => {
+  const parts = [];
+  if (pack) parts.push(pack.price ? `Bot ${pack.name} (${pack.price} €)` : pack.name);
+  if (types.size) parts.push(`type : ${[...types].join(", ")}`);
+  if (selected.size) parts.push(`modules en option : ${[...selected.keys()].join(", ")}`);
+  return parts.join(" · ");
+};
 if (simGroups) {
-simGroups.innerHTML = CONFIG.modules.map(g => `
+const chip = (attrs, label, extra = "") => `<button type="button" class="chip" ${attrs}>${esc(label)}${extra}</button>`;
+simGroups.innerHTML = `
   <div class="sim__group">
-    <div class="sim__group-head"><h3>${g.level}</h3><span>${g.price} € / module</span></div>
-    <div class="chips">${g.items.map(i => `<button type="button" class="chip" data-name="${esc(i)}" data-price="${g.price}">${esc(i)}</button>`).join("")}</div>
+    <div class="sim__group-head"><h3>1. Ta formule</h3><span>prix de départ</span></div>
+    <div class="chips">${CONFIG.packs.map(p => chip(`data-kind="pack" data-name="${esc(p.name)}" data-price="${p.price}" title="${esc(p.note)}"`, p.name, p.price ? ` · ${p.price} €` : "")).join("")}</div>
+  </div>
+  <div class="sim__group">
+    <div class="sim__group-head"><h3>2. Type de bot</h3><span>plusieurs choix possibles</span></div>
+    <div class="chips">${CONFIG.botTypes.map(t => chip(`data-kind="type" data-name="${esc(t)}"`, t)).join("")}</div>
+  </div>` + CONFIG.modules.map(g => `
+  <div class="sim__group">
+    <div class="sim__group-head"><h3>3. Modules en option · ${g.level}</h3><span>+${g.price} € / module</span></div>
+    <div class="chips">${g.items.map(i => chip(`data-kind="module" data-name="${esc(i)}" data-price="${g.price}"`, i)).join("")}</div>
   </div>`).join("");
 
 const priceEl = document.getElementById("simPrice");
 const hostingEl = document.getElementById("simHosting");
 function updateSim() {
-  const total = [...selected.values()].reduce((a, b) => a + b, 0);
+  const total = (pack ? pack.price : 0) + [...selected.values()].reduce((a, b) => a + b, 0);
   priceEl.textContent = total;
   priceEl.classList.add("bump");
   setTimeout(() => priceEl.classList.remove("bump"), 180);
-  const n = selected.size;
-  document.getElementById("simSummary").textContent =
-    n ? `${n} module${n > 1 ? "s" : ""} : ${[...selected.keys()].join(", ")}` : "Aucun module sélectionné";
+  const txt = simText();
+  document.getElementById("simSummary").textContent = txt || "Aucune formule sélectionnée";
   document.getElementById("simMonthly").textContent = hostingEl.checked ? `+ ${CONFIG.hostingPrice} € / mois d'hébergement` : "";
   const formSim = document.getElementById("formSim");
-  if (formSim) formSim.textContent = n
-    ? `Sélection du simulateur : ${[...selected.keys()].join(", ")} — ${total} €${hostingEl.checked ? ` + hébergement ${CONFIG.hostingPrice} €/mois` : ""}`
-    : "Sélection du simulateur : aucun module";
+  if (formSim) formSim.textContent = txt
+    ? `Sélection du simulateur : ${txt} — dès ${total} €${hostingEl.checked ? ` + hébergement ${CONFIG.hostingPrice} €/mois` : ""}`
+    : "Sélection du simulateur : rien de sélectionné";
 }
 simGroups.addEventListener("click", e => {
-  const chip = e.target.closest(".chip");
-  if (!chip) return;
-  const { name, price } = chip.dataset;
-  chip.classList.toggle("active");
-  chip.classList.contains("active") ? selected.set(name, +price) : selected.delete(name);
+  const c = e.target.closest(".chip");
+  if (!c) return;
+  const { kind, name, price } = c.dataset;
+  if (kind === "pack") {
+    const was = c.classList.contains("active");
+    simGroups.querySelectorAll('.chip[data-kind="pack"]').forEach(x => x.classList.remove("active"));
+    pack = was ? null : { name, price: +price };
+    if (!was) c.classList.add("active");
+  } else {
+    c.classList.toggle("active");
+    const on = c.classList.contains("active");
+    if (kind === "type") on ? types.add(name) : types.delete(name);
+    else on ? selected.set(name, +price) : selected.delete(name);
+  }
   updateSim();
 });
 hostingEl.addEventListener("change", updateSim);
 document.getElementById("simReset").addEventListener("click", () => {
-  selected.clear();
+  selected.clear(); types.clear(); pack = null;
   hostingEl.checked = false;
   simGroups.querySelectorAll(".chip.active").forEach(c => c.classList.remove("active"));
   updateSim();
+});
+// « Demander ce devis » pré-remplit la formule du formulaire
+document.getElementById("simQuote").addEventListener("click", () => {
+  const f = document.getElementById("quoteForm");
+  if (f && pack) f.pack.value = pack.price ? `Bot ${pack.name}` : "Modules pour un bot existant";
+  if (f && types.size === 1) {
+    const map = { "Modération": "Bot de modération", "Gestion / management": "Bot de gestion / management", "Tickets & support": "Bot de tickets & support", "Économie & niveaux": "Bot d'économie & niveaux", "Esport & tournois": "Bot esport & tournois", "Communauté & créateurs": "Bot communauté & créateurs" };
+    f.bottype.value = map[[...types][0]] || "";
+  } else if (f && types.size > 1) f.bottype.value = "Plusieurs types combinés";
 });
 }
 
@@ -130,7 +176,7 @@ if (form) {
 const msg = document.getElementById("formMsg");
 const submitBtn = form.querySelector('button[type="submit"]');
 const setMsg = (type, text) => { msg.className = `form__msg ${type}`; msg.textContent = text; };
-const selectionText = () => selected.size && document.getElementById("formSim") ? document.getElementById("formSim").textContent.replace("Sélection du simulateur : ", "") : "";
+const selectionText = () => simText() && document.getElementById("formSim") ? document.getElementById("formSim").textContent.replace("Sélection du simulateur : ", "") : "";
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
@@ -149,7 +195,8 @@ form.addEventListener("submit", async e => {
     pack: form.pack.value,
     budget: form.budget.value,
     selection: selectionText(),
-    message: form.message.value.trim(),
+    // le type est aussi ajouté en tête du message pour qu'il arrive bien sur Discord
+    message: (form.bottype && form.bottype.value ? `Type de projet : ${form.bottype.value}\n\n` : "") + form.message.value.trim(),
     website: form.website.value, // piège anti-robot (reste vide pour un humain)
   };
 
@@ -157,8 +204,8 @@ form.addEventListener("submit", async e => {
   if (!CONFIG.apiUrl && !CONFIG.webhookUrl) {
     const body = [
       `Nom : ${payload.name}`, `Discord : ${payload.discord || "—"}`, `Email : ${payload.email || "—"}`,
-      `Formule : ${payload.pack || "Pas encore décidé"}`, `Budget : ${payload.budget || "—"}`, "",
-      `Simulateur : ${payload.selection || "aucun module"}`, "", "Besoin :", payload.message,
+      `Type : ${payload.type || "—"}`, `Formule : ${payload.pack || "Pas encore décidé"}`, `Budget : ${payload.budget || "—"}`, "",
+      `Simulateur : ${payload.selection || "rien de sélectionné"}`, "", "Besoin :", payload.message,
     ].join("\n");
     location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`Demande de devis bot Discord — ${payload.name}`)}&body=${encodeURIComponent(body)}`;
     return setMsg("ok", "Ta messagerie s'ouvre, il ne reste plus qu'à envoyer !");
