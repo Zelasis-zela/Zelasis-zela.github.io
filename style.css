@@ -91,10 +91,11 @@ main, .footer, .nav { position: relative; z-index: 1; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(35, 165, 90, 0); } 100% { box-shadow: 0 0 0 0 rgba(35, 165, 90, 0); } }
 .hero__actions { display: flex; gap: .7rem; flex-wrap: wrap; justify-content: flex-end; }
 .stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3.5rem; border-top: 1px solid var(--line); }
-.stats li { padding: 1.3rem 1rem 0 0; display: grid; gap: .2rem; }
+.stats li { padding: 1.3rem 1rem 0 0; display: grid; gap: .2rem; align-content: start; }
 .stats li + li { padding-left: 1.2rem; border-left: 1px solid var(--line); }
 .stats strong { font: 400 2.2rem / 1 var(--display); color: var(--text); letter-spacing: .02em; }
 .stats span { font: 500 .72rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.stats small { font-size: .8rem; color: var(--faint); }
 
 /* ========== Sections ========== */
 .section { padding: 6rem 0; }
