@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarifs — Zelasis, bots Discord sur mesure</title>
+  <meta name="description" content="Modules dès 5 €, bots complets dès 15 €. Simulateur de prix, formules Starter, Sur mesure et Premium, hébergement 24/7." />
+  <link rel="canonical" href="https://zelasis-zela.github.io/tarifs.html" />
+  <meta name="theme-color" content="#120706" />
+
+  <!-- Aperçu du lien sur Discord, X, Facebook… -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Zelasis" />
+  <meta property="og:url" content="https://zelasis-zela.github.io/tarifs.html" />
+  <meta property="og:title" content="Tarifs — Zelasis, bots Discord sur mesure" />
+  <meta property="og:description" content="Modules dès 5 €, bots complets dès 15 €. Simulateur de prix, formules Starter, Sur mesure et Premium, hébergement 24/7." />
+  <meta property="og:image" content="https://zelasis-zela.github.io/banner.webp" />
+  <meta property="og:image:alt" content="Zelasis, bots Discord sur mesure" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tarifs — Zelasis, bots Discord sur mesure" />
+  <meta name="twitter:description" content="Modules dès 5 €, bots complets dès 15 €. Simulateur de prix, formules Starter, Sur mesure et Premium, hébergement 24/7." />
+  <meta name="twitter:image" content="https://zelasis-zela.github.io/banner.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%82%BC%E3%83%A9%E3%82%B7%E3%82%B9&display=swap" rel="stylesheet" />
+  <link rel="icon" href="avatar.webp" type="image/webp" />
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body data-page="tarifs">
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="./" class="logo">
+        <img class="logo__mark" src="avatar.webp" alt="" width="34" height="34" />
+        <span class="logo__text" data-brand>Zelasis</span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="projets.html"><i>01</i>Projets</a>
+        <a href="competences.html"><i>02</i>Compétences</a>
+        <a href="qui-suis-je.html"><i>03</i>Qui suis-je</a>
+        <a href="tarifs.html" class="active" aria-current="page"><i>04</i>Tarifs</a>
+        <a href="faq.html"><i>05</i>FAQ</a>
+        <a href="partenaires.html"><i>06</i>Partenaires</a>
+      </nav>
+      <div class="nav__cta">
+        <a href="#" class="btn btn--ghost btn--sm" data-discord target="_blank" rel="noopener">Discord</a>
+        <a href="#devis" class="btn btn--primary btn--sm">Commander</a>
+        <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 04 TARIFS ============ -->
+    <section class="section page-first" id="tarifs">
+      <div class="container">
+        <header class="section__head">
+          <span class="num">04</span>
+          <h1 class="h2">Tarifs</h1>
+          <p>Des modules à la carte, une formule complète, ou un site web et une application. Le prix final est fixé au devis, gratuit et sans engagement.</p>
+        </header>
+
+        <!-- Modules -->
+        <div class="tiers" id="modules">
+          <article class="tier">
+            <span class="tier__level lvl-1">Simple</span>
+            <h3>Commandes de base</h3>
+            <div class="tier__price">5 €<small>/ module</small></div>
+            <p class="cmds"><code>/embed</code><code>/sondage</code><code>/serveur</code></p>
+            <ul><li>Embeds personnalisés</li><li>Sondages & suggestions</li><li>Infos serveur / membre</li><li>Commandes utilitaires</li></ul>
+          </article>
+          <article class="tier">
+            <span class="tier__level lvl-2">Intermédiaire</span>
+            <h3>Gestion de serveur</h3>
+            <div class="tier__price">15 €<small>/ module</small></div>
+            <p class="cmds"><code>/ticket</code><code>/ban</code><code>/warn</code><code>/logs</code></p>
+            <ul><li>Tickets avec transcripts</li><li>Modération & logs</li><li>Bienvenue & auto-rôles</li><li>Vérification anti-raid</li></ul>
+          </article>
+          <article class="tier">
+            <span class="tier__level lvl-3">Avancé</span>
+            <h3>Systèmes complets</h3>
+            <div class="tier__price">50 €<small>/ module</small></div>
+            <p class="cmds"><code>/daily</code><code>/shop</code><code>/rank</code><code>/giveaway</code></p>
+            <ul><li>Économie & boutique</li><li>Niveaux / XP avec cartes de rang</li><li>Giveaways, musique, mini-jeux</li><li>Intégrations API</li></ul>
+          </article>
+        </div>
+
+        <!-- Simulateur -->
+        <div class="block" id="simulateur">
+          <h3 class="block__title">Compose ton bot <small>Clique sur les modules qui t'intéressent, le prix se calcule en direct.</small></h3>
+          <div class="sim">
+            <div class="sim__groups" id="simGroups"><!-- généré par script.js --></div>
+            <aside class="sim__total">
+              <span class="sim__label">Total estimé</span>
+              <div class="sim__price"><span id="simPrice">0</span> €</div>
+              <div class="sim__monthly" id="simMonthly"></div>
+              <p class="sim__summary" id="simSummary">Aucun module sélectionné</p>
+              <label class="switch">
+                <input type="checkbox" id="simHosting" />
+                <span class="switch__ui"></span>
+                <span>Hébergement 24/7 (<span data-hosting-price></span> €/mois)</span>
+              </label>
+              <a href="#devis" class="btn btn--primary btn--block" id="simQuote">Demander ce devis</a>
+              <button class="btn btn--ghost btn--block" id="simReset">Réinitialiser</button>
+              <p class="sim__note">Estimation indicative. Prix final fixé au devis, gratuit et sans engagement.</p>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Packs -->
+        <div class="block" id="packs">
+          <h3 class="block__title">Choisis ta formule <small>Prix de départ. Le tarif final dépend de ton cahier des charges.</small></h3>
+          <div class="packs">
+            <article class="pack">
+              <h3>Starter</h3>
+              <p class="pack__sub">Bot prêt à l'emploi</p>
+              <div class="pack__price"><small>dès</small> 15 €</div>
+              <ul><li>2 modules : modération + logs</li><li>Configuration par fichier</li><li>Guide d'installation</li><li>Licence d'utilisation</li></ul>
+              <a href="#devis" class="btn btn--ghost btn--block" data-pack="Starter">Choisir Starter</a>
+            </article>
+            <article class="pack pack--featured">
+              <span class="pack__badge">Populaire</span>
+              <h3>Sur mesure</h3>
+              <p class="pack__sub">Bot dédié à ton serveur</p>
+              <div class="pack__price"><small>dès</small> 60 €</div>
+              <ul><li>4 modules simples ou intermédiaires (+30 € par module avancé)</li><li>Nom, avatar et couleurs à ton image</li><li>Base de données incluse</li><li>Code source fourni</li><li>2 retouches + 30 jours de support</li></ul>
+              <a href="#devis" class="btn btn--primary btn--block" data-pack="Sur mesure">Demander un devis</a>
+            </article>
+            <article class="pack">
+              <h3>Premium</h3>
+              <p class="pack__sub">Projet complexe, multi-serveur</p>
+              <div class="pack__price"><small>dès</small> 350 €</div>
+              <ul><li>Modules illimités</li><li>Dashboard web de configuration</li><li>Intégrations API externes</li><li>Support prioritaire 90 jours</li></ul>
+              <a href="#devis" class="btn btn--ghost btn--block" data-pack="Premium">Discuter du projet</a>
+            </article>
+          </div>
+
+          <!-- Paiement de l'acompte -->
+          <div class="pay">
+            <div>
+              <h3>Devis validé ?</h3>
+              <p>Paie ton acompte de 50 % en ligne avec PayPal ou Revolut, et je lance le développement.</p>
+            </div>
+            <div class="pay__btns">
+              <a href="#" class="btn btn--primary" data-paypal target="_blank" rel="noopener">Payer avec PayPal</a>
+              <a href="#" class="btn btn--ghost" data-revolut target="_blank" rel="noopener">Payer avec Revolut</a>
+            </div>
+          </div>
+
+          <div class="hosting">
+            <div>
+              <h3>Hébergement & maintenance</h3>
+              <p>Ton bot en ligne 24/7, mises à jour de l'API Discord suivies, corrections incluses.</p>
+            </div>
+            <div class="hosting__price"><span data-hosting-price></span> €<small>/ mois</small></div>
+          </div>
+
+          <!-- Comparatif -->
+          <div class="compare">
+            <table>
+              <thead>
+                <tr><th></th><th>Starter</th><th class="hl">Sur mesure</th><th>Premium</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Modules</td><td>2</td><td class="hl">Jusqu'à 4</td><td>Illimités</td></tr>
+                <tr><td>Personnalisation</td><td class="no">—</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+                <tr><td>Code source fourni</td><td class="no">—</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+                <tr><td>Base de données</td><td class="no">—</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+                <tr><td>Dashboard web</td><td class="no">—</td><td class="hl no">—</td><td class="yes">✓</td></tr>
+                <tr><td>Intégrations API</td><td class="no">—</td><td class="hl no">—</td><td class="yes">✓</td></tr>
+                <tr><td>Retouches</td><td class="no">—</td><td class="hl">2</td><td>Prioritaires</td></tr>
+                <tr><td>Support</td><td>Guide</td><td class="hl">30 jours</td><td>90 jours</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sites web & applications -->
+        <div class="block" id="web">
+          <h3 class="block__title">Sites web & applications <small>Prix de départ. Le tarif final dépend de ton projet, fixé au devis.</small></h3>
+          <div class="packs">
+            <article class="pack">
+              <h3>Site vitrine</h3>
+              <p class="pack__sub">Une page pour te présenter</p>
+              <div class="pack__price"><small>dès</small> 40 €</div>
+              <ul><li>1 page responsive (PC + mobile)</li><li>Design à ton image</li><li>Liens Discord, réseaux, contact</li><li>Mise en ligne incluse</li></ul>
+              <a href="#devis" class="btn btn--ghost btn--block" data-pack="Site web / application">Choisir Site vitrine</a>
+            </article>
+            <article class="pack pack--featured">
+              <span class="pack__badge">Populaire</span>
+              <h3>Site complet</h3>
+              <p class="pack__sub">Site de team ou de serveur</p>
+              <div class="pack__price"><small>dès</small> 120 €</div>
+              <ul><li>Jusqu'à 5 pages</li><li>Lien avec ton bot Discord</li><li>Formulaire de contact ou d'inscription</li><li>Référencement Google de base</li><li>2 retouches + 30 jours de support</li></ul>
+              <a href="#devis" class="btn btn--primary btn--block" data-pack="Site web / application">Demander un devis</a>
+            </article>
+            <article class="pack">
+              <h3>Application</h3>
+              <p class="pack__sub">Application web sur mesure</p>
+              <div class="pack__price"><small>dès</small> 300 €</div>
+              <ul><li>Comptes et espace membre</li><li>Connexion avec Discord</li><li>Base de données et panneau admin</li><li>Support prioritaire 90 jours</li></ul>
+              <a href="#devis" class="btn btn--ghost btn--block" data-pack="Site web / application">Discuter du projet</a>
+            </article>
+          </div>
+        </div>
+
+        <!-- Process + garanties -->
+        <div class="block">
+          <h3 class="block__title">Comment ça se passe</h3>
+          <ol class="steps">
+            <li><span>01</span><h4>Tu expliques ton besoin</h4><p>Fonctionnalités, serveur, délai souhaité.</p></li>
+            <li><span>02</span><h4>Devis gratuit</h4><p>Prix fixe et délai clair, sans surprise.</p></li>
+            <li><span>03</span><h4>Développement</h4><p>Acompte au lancement, tests sur serveur de démo.</p></li>
+            <li><span>04</span><h4>Livraison</h4><p>Installation, guide et support inclus.</p></li>
+          </ol>
+          <div class="guarantees">
+            <div class="g"><h4>Satisfait ou corrigé</h4><p>Je corrige jusqu'à ce que le bot fasse ce qui était prévu au devis.</p></div>
+            <div class="g"><h4>Paiement sécurisé</h4><p>PayPal, Revolut ou virement. Acompte au lancement, solde à la livraison.</p></div>
+            <div class="g"><h4>Testé avant livraison</h4><p>Chaque bot est vérifié sur un serveur de démo.</p></div>
+            <div class="g"><h4>Devis gratuit</h4><p>Sans engagement, réponse sous 24 h.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEVIS ============ -->
+    <section class="section section--alt" id="devis">
+      <div class="container">
+        <div class="quote">
+          <div class="quote__intro">
+            <span class="num">07</span>
+            <h2>Parlons de ton bot</h2>
+            <p>Remplis le formulaire : ta demande m'arrive directement sur Discord et je te réponds en MP sous 24 h.</p>
+            <ul class="contact">
+              <li><span>Discord</span><a href="#" data-discord target="_blank" rel="noopener">Rejoindre le serveur</a></li>
+              <li><span>Pseudo</span><b data-discord-user></b></li>
+              <li><span>Email</span><a href="#" data-email></a></li>
+              <li><span>Paiement</span><span class="contact__val"><a href="#" data-paypal target="_blank" rel="noopener">PayPal</a> · <a href="#" data-revolut target="_blank" rel="noopener">Revolut</a> · <b>Virement</b></span></li>
+            </ul>
+          </div>
+          <form class="form" id="quoteForm" novalidate>
+            <div class="form__row">
+              <label>Ton nom ou pseudo *<input type="text" name="name" required /></label>
+              <label>Ton pseudo Discord<input type="text" name="discord" placeholder="ex : pseudo" /></label>
+            </div>
+            <p class="form__hint">💬 Pour recevoir ma réponse <strong>en MP Discord</strong>, rejoins d'abord <a href="#" data-discord target="_blank" rel="noopener">le serveur</a> et indique ton pseudo. Sinon, laisse ton email.</p>
+            <label>Ton email<input type="email" name="email" placeholder="si tu n'as pas Discord" /></label>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="form__row">
+              <label>Formule
+                <select name="pack">
+                  <option value="">Pas encore décidé</option>
+                  <option>Starter</option>
+                  <option>Sur mesure</option>
+                  <option>Premium</option>
+                  <option>Site web / application</option>
+                </select>
+              </label>
+              <label>Budget
+                <select name="budget">
+                  <option value="">Choisir…</option>
+                  <option>Moins de 15 €</option>
+                  <option>15 – 60 €</option>
+                  <option>60 – 150 €</option>
+                  <option>150 – 350 €</option>
+                  <option>Plus de 350 €</option>
+                </select>
+              </label>
+            </div>
+            <label>Décris ton besoin *<textarea name="message" rows="5" required placeholder="Fonctionnalités voulues, taille du serveur, délai…"></textarea></label>
+            <div class="form__sim" id="formSim">Sélection du simulateur : aucun module</div>
+            <button type="submit" class="btn btn--primary btn--block">Envoyer ma demande</button>
+            <p class="form__msg" id="formMsg"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__big" aria-hidden="true" data-brand>Zelasis</div>
+      <div class="footer__inner">
+        <a href="./" class="logo"><img class="logo__mark" src="avatar.webp" alt="" width="34" height="34" /><span class="logo__text" data-brand>Zelasis</span></a>
+        <p>© <span id="year"></span> <span data-brand>Zelasis</span> · Projet indépendant, non affilié à Discord Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=5"></script>
+</body>
+</html>

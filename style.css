@@ -380,3 +380,50 @@ h3, h4 { font-weight: 700; line-height: 1.25; }
   .reveal { opacity: 1; transform: none; }
   .embers { display: none; }
 }
+
+/* ========== Pages séparées ========== */
+.nav__links a.active { color: var(--text); }
+.nav__links a.active::after { content: ""; display: block; height: 2px; margin-top: .2rem; background: var(--accent); border-radius: 2px; }
+.h2 { font: 400 clamp(2.6rem, 6vw, 4.6rem) / .95 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.page-first { padding-top: 3.5rem; }
+
+/* Sommaire de l'accueil */
+.explore { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.explore__card, .explore__card:hover { color: inherit; text-decoration: none; }
+.explore__card { display: flex; flex-direction: column; gap: .7rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; transition: border-color .25s, transform .25s, background .25s; }
+.explore__card:hover { border-color: var(--accent); background: var(--card-2); }
+.explore__card.in:hover, .explore__card:not(.reveal):hover { transform: translateY(-3px); }
+.explore__card .num { align-self: flex-start; }
+.explore__card h3 { font: 400 clamp(1.8rem, 3vw, 2.4rem) / 1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.explore__card p { color: var(--muted); font-size: .95rem; flex: 1; }
+.explore__go { font: 600 .8rem var(--mono); color: var(--amber); }
+
+/* Bas de page : devis + page suivante */
+.next-step { padding: 4rem 0; }
+.next-step__inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: center; }
+.next-step__title { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: .6rem; }
+.next-step p { color: var(--muted); }
+.next-step__actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.pager__link, .pager__link:hover { color: inherit; text-decoration: none; }
+.pager__link { display: grid; gap: .3rem; padding: 1.1rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s; }
+.pager__link:hover { border-color: var(--amber); }
+.pager__link strong { font: 400 1.5rem / 1 var(--display); text-transform: uppercase; }
+.pager__link--next { text-align: right; }
+
+/* Sites web & applications */
+.beyond { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.beyond__card { background: linear-gradient(160deg, #2a110b 0%, var(--card) 60%); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: grid; gap: .6rem; align-content: start; }
+.beyond__card h3 { font-size: 1.15rem; }
+.beyond__card p { color: var(--muted); font-size: .95rem; }
+
+@media (max-width: 900px) {
+  .explore { grid-template-columns: repeat(2, 1fr); }
+  .next-step__inner { grid-template-columns: 1fr; }
+  .nav__links a.active::after { display: none; }
+  .nav__links a.active { color: var(--amber); }
+}
+@media (max-width: 560px) {
+  .explore, .beyond, .pager { grid-template-columns: 1fr; }
+  .pager__link--next { text-align: left; }
+}
