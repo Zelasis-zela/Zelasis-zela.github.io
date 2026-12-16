@@ -33,7 +33,6 @@ document.querySelectorAll("[data-paypal]").forEach(el => el.href = CONFIG.paypal
 document.querySelectorAll("[data-revolut]").forEach(el => el.href = CONFIG.revolut);
 document.querySelectorAll("[data-hosting-price]").forEach(el => el.textContent = CONFIG.hostingPrice);
 document.getElementById("year").textContent = new Date().getFullYear();
-document.title = `${CONFIG.brand} — Création de bots Discord sur mesure dès 15 €`;
 
 /* ========== Nav : fond au scroll + menu mobile ========== */
 const nav = document.getElementById("nav");
@@ -74,9 +73,10 @@ function playChat() {
 }
 if (chatBody) playChat();
 
-/* ========== Simulateur de prix ========== */
+/* ========== Simulateur de prix (page Tarifs) ========== */
 const simGroups = document.getElementById("simGroups");
 const selected = new Map(); // nom -> prix
+if (simGroups) {
 simGroups.innerHTML = CONFIG.modules.map(g => `
   <div class="sim__group">
     <div class="sim__group-head"><h3>${g.level}</h3><span>${g.price} € / module</span></div>
@@ -94,7 +94,8 @@ function updateSim() {
   document.getElementById("simSummary").textContent =
     n ? `${n} module${n > 1 ? "s" : ""} : ${[...selected.keys()].join(", ")}` : "Aucun module sélectionné";
   document.getElementById("simMonthly").textContent = hostingEl.checked ? `+ ${CONFIG.hostingPrice} € / mois d'hébergement` : "";
-  document.getElementById("formSim").textContent = n
+  const formSim = document.getElementById("formSim");
+  if (formSim) formSim.textContent = n
     ? `Sélection du simulateur : ${[...selected.keys()].join(", ")} — ${total} €${hostingEl.checked ? ` + hébergement ${CONFIG.hostingPrice} €/mois` : ""}`
     : "Sélection du simulateur : aucun module";
 }
@@ -113,19 +114,23 @@ document.getElementById("simReset").addEventListener("click", () => {
   simGroups.querySelectorAll(".chip.active").forEach(c => c.classList.remove("active"));
   updateSim();
 });
+}
 
 /* Les boutons de packs pré-remplissent la formule */
 const form = document.getElementById("quoteForm");
+if (form) {
 document.querySelectorAll("[data-pack]").forEach(btn =>
   btn.addEventListener("click", () => form.pack.value = btn.dataset.pack));
+}
 
 /* ========== Formulaire de devis ========== */
 // Si CONFIG.apiUrl est rempli : la demande part au bot Discord (salon + MP).
 // Sinon : la messagerie du visiteur s'ouvre avec la demande pré-remplie.
+if (form) {
 const msg = document.getElementById("formMsg");
 const submitBtn = form.querySelector('button[type="submit"]');
 const setMsg = (type, text) => { msg.className = `form__msg ${type}`; msg.textContent = text; };
-const selectionText = () => selected.size ? document.getElementById("formSim").textContent.replace("Sélection du simulateur : ", "") : "";
+const selectionText = () => selected.size && document.getElementById("formSim") ? document.getElementById("formSim").textContent.replace("Sélection du simulateur : ", "") : "";
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
@@ -204,7 +209,7 @@ form.addEventListener("submit", async e => {
     else if (payload.discord) setMsg("ok", `✅ Demande reçue ! Mais je n'ai pas trouvé « ${payload.discord} » sur le serveur : rejoins-le pour recevoir ma réponse en MP${payload.email ? ", sinon je te réponds par email" : ""}.`);
     else setMsg("ok", "✅ Demande reçue ! Je te réponds par email sous 24 h.");
     form.reset();
-    document.getElementById("simReset").click(); // vide aussi le simulateur
+    document.getElementById("simReset")?.click(); // vide aussi le simulateur
   } catch (err) {
     setMsg("err", `❌ ${err.message === "Failed to fetch" ? "Le bot est injoignable pour le moment." : err.message} Tu peux aussi m'écrire à ${CONFIG.email}.`);
   } finally {
@@ -212,9 +217,10 @@ form.addEventListener("submit", async e => {
   }
 });
 form.addEventListener("input", e => e.target.classList.remove("invalid"));
+}
 
 /* ========== Apparition des blocs au scroll ========== */
-const revealEls = document.querySelectorAll(".section__head, .project, .skill, .preview, .about__card, .about__text, .tier, .pack, .steps li, .g, .faq details, .quote > *");
+const revealEls = document.querySelectorAll(".section__head, .project, .skill, .preview, .about__card, .about__text, .tier, .pack, .steps li, .g, .faq details, .quote > *, .explore__card");
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }

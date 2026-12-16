@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projets — Zelasis, bots Discord sur mesure</title>
+  <meta name="description" content="Les bots Discord que j'ai codés et qui tournent sur de vrais serveurs : WMatesBot (6 000 €), SH Bot, Smurf bot." />
+  <link rel="canonical" href="https://zelasis-zela.github.io/projets.html" />
+  <meta name="theme-color" content="#120706" />
+
+  <!-- Aperçu du lien sur Discord, X, Facebook… -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Zelasis" />
+  <meta property="og:url" content="https://zelasis-zela.github.io/projets.html" />
+  <meta property="og:title" content="Projets — Zelasis, bots Discord sur mesure" />
+  <meta property="og:description" content="Les bots Discord que j'ai codés et qui tournent sur de vrais serveurs : WMatesBot (6 000 €), SH Bot, Smurf bot." />
+  <meta property="og:image" content="https://zelasis-zela.github.io/banner.webp" />
+  <meta property="og:image:alt" content="Zelasis, bots Discord sur mesure" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Projets — Zelasis, bots Discord sur mesure" />
+  <meta name="twitter:description" content="Les bots Discord que j'ai codés et qui tournent sur de vrais serveurs : WMatesBot (6 000 €), SH Bot, Smurf bot." />
+  <meta name="twitter:image" content="https://zelasis-zela.github.io/banner.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%82%BC%E3%83%A9%E3%82%B7%E3%82%B9&display=swap" rel="stylesheet" />
+  <link rel="icon" href="avatar.webp" type="image/webp" />
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body data-page="projets">
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="./" class="logo">
+        <img class="logo__mark" src="avatar.webp" alt="" width="34" height="34" />
+        <span class="logo__text" data-brand>Zelasis</span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="projets.html" class="active" aria-current="page"><i>01</i>Projets</a>
+        <a href="competences.html"><i>02</i>Compétences</a>
+        <a href="qui-suis-je.html"><i>03</i>Qui suis-je</a>
+        <a href="tarifs.html"><i>04</i>Tarifs</a>
+        <a href="faq.html"><i>05</i>FAQ</a>
+        <a href="partenaires.html"><i>06</i>Partenaires</a>
+      </nav>
+      <div class="nav__cta">
+        <a href="#" class="btn btn--ghost btn--sm" data-discord target="_blank" rel="noopener">Discord</a>
+        <a href="index.html#devis" class="btn btn--primary btn--sm">Commander</a>
+        <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 01 PROJETS ============ -->
+    <section class="section page-first" id="projets">
+      <div class="container">
+        <header class="section__head">
+          <span class="num">01</span>
+          <h1 class="h2">Projets</h1>
+          <p>Les bots que j'ai codés et qui tournent aujourd'hui sur de vrais serveurs.</p>
+        </header>
+
+        <div class="work">
+          <article class="project project--big">
+            <div class="project__top"><span class="mono">001 · Bot sur mesure</span><span class="tag tag--hot">6 000 €</span></div>
+            <h3>WMatesBot</h3>
+            <p>Le bot officiel de la team W Mates Esport. Il gère tout le serveur : inscriptions, tournois, rôles d'équipe, vocaux temporaires, actu de l'équipe, notifs de live, avec un lien entre le site de la team et Discord et un dashboard web modulable.</p>
+            <ul class="tags"><li>Dashboard web</li><li>Site ↔ Discord</li><li>Tournois</li><li>Notifs live</li><li>Vocaux temporaires</li></ul>
+
+            <!-- Avis client -->
+            <figure class="review" id="avis">
+              <div class="review__head">
+                <img class="review__avatar" src="tosen.webp" alt="Photo de profil Discord de Tosen" width="44" height="44" loading="lazy" />
+                <div class="review__who">
+                  <strong>[wMs] Tosen</strong>
+                  <span>CEO de W Mates Esport</span>
+                </div>
+                <span class="review__stars" aria-label="5 étoiles sur 5">★★★★★</span>
+              </div>
+              <blockquote>« J'ai payé le bot 500 €. Le bot est complet, il gère tout : gestion Discord au complet, actu de l'équipe, lien entre le site et Discord, dashboard complet et modulable avec une prise en main super rapide. »</blockquote>
+            </figure>
+          </article>
+
+          <article class="project">
+            <div class="project__top"><span class="mono">002 · Esport</span></div>
+            <h3>SH Bot</h3>
+            <p>Bot esport complet : coaching, recrutement, résultats de matchs, tournois, LFG, alertes Twitch, vocaux et tickets.</p>
+            <ul class="tags"><li>Alertes Twitch</li><li>LFG</li><li>Recrutement</li><li>Tickets</li></ul>
+          </article>
+
+          <article class="project">
+            <div class="project__top"><span class="mono">003 · Outil</span></div>
+            <h3>Smurf bot</h3>
+            <p>Repère les smurfs sur les serveurs compétitifs et garde une liste des comptes suspects.</p>
+            <p class="cmds"><code>/check</code><code>/compare</code><code>/report</code><code>/watchlist</code></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUITE ============ -->
+    <section class="section section--alt next-step">
+      <div class="container next-step__inner">
+        <div>
+          <h2 class="next-step__title">Un projet en tête ?</h2>
+          <p>Devis gratuit et sans engagement, réponse sous 24 h en MP Discord.</p>
+          <div class="next-step__actions">
+            <a href="index.html#devis" class="btn btn--primary">Demander un devis</a>
+            <a href="tarifs.html#simulateur" class="btn btn--ghost">Calculer mon prix</a>
+          </div>
+        </div>
+        <nav class="pager" aria-label="Pages">
+          <a href="partenaires.html" class="pager__link"><span class="mono">← 06</span><strong>Partenaires</strong></a>
+          <a href="competences.html" class="pager__link pager__link--next"><span class="mono">02 →</span><strong>Compétences</strong></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__big" aria-hidden="true" data-brand>Zelasis</div>
+      <div class="footer__inner">
+        <a href="./" class="logo"><img class="logo__mark" src="avatar.webp" alt="" width="34" height="34" /><span class="logo__text" data-brand>Zelasis</span></a>
+        <p>© <span id="year"></span> <span data-brand>Zelasis</span> · Projet indépendant, non affilié à Discord Inc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=5"></script>
+</body>
+</html>
